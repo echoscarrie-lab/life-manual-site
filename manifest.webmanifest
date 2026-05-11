@@ -1,0 +1,16 @@
+{
+  "name": "人生使用说明书",
+  "short_name": "说明书",
+  "description": "回答 18 个问题，生成你的个人相处指南。",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#eeece3",
+  "theme_color": "#53624b",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "64x64",
+      "type": "image/svg+xml"
+    }
+  ]
+}

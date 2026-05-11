@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>人生使用说明书</title>
+    <meta
+      name="description"
+      content="回答 18 个问题，生成一份别人终于看得懂你的个人相处指南。"
+    />
+    <meta property="og:title" content="人生使用说明书" />
+    <meta property="og:description" content="回答 18 个问题，生成你的个人相处指南。" />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#53624b" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero" id="intro">
+        <div class="hero__media" aria-hidden="true">
+          <div class="paper paper--one"></div>
+          <div class="paper paper--two"></div>
+          <div class="paper paper--three"></div>
+        </div>
+        <div class="hero__content">
+          <p class="eyebrow">Personal Manual Generator</p>
+          <h1>人生使用说明书</h1>
+          <p class="lead">回答 18 个问题，生成一份别人终于看得懂你的个人相处指南。</p>
+          <label class="name-field" for="nameInput">
+            <span>写上你的名字</span>
+            <input id="nameInput" type="text" maxlength="16" placeholder="比如 Carrie" />
+          </label>
+          <div class="hero__actions">
+            <button class="primary" id="startButton" type="button">开始生成</button>
+            <button class="ghost" id="sampleButton" type="button">看看示例</button>
+          </div>
+          <p class="privacy-note">答案只在你的浏览器里生成，不会上传。</p>
+        </div>
+        <div class="hero__peek">
+          <span>默认模式</span>
+          <span>压力预警</span>
+          <span>相处指南</span>
+          <span>分享卡片</span>
+        </div>
+      </section>
+
+      <section class="workspace" id="workspace" hidden>
+        <aside class="progress-panel">
+          <div>
+            <p class="eyebrow">18 Questions</p>
+            <h2>生成你的说明书</h2>
+          </div>
+          <div class="progress-ring" aria-live="polite">
+            <span id="progressNumber">1</span>
+            <small>/ 18</small>
+          </div>
+          <div class="progress-bar" aria-hidden="true">
+            <div id="progressFill"></div>
+          </div>
+          <p class="hint" id="workspaceHint">不用想得太正确，选最像你平常反应的那个。</p>
+        </aside>
+
+        <section class="question-card" aria-live="polite">
+          <p class="question-kicker" id="questionKicker">能量</p>
+          <h2 id="questionTitle"></h2>
+          <div class="options" id="options"></div>
+          <div class="question-actions">
+            <button class="ghost" id="backButton" type="button">上一步</button>
+            <button class="primary" id="nextButton" type="button">下一题</button>
+          </div>
+        </section>
+      </section>
+
+      <section class="result" id="result" hidden>
+        <div class="result__top">
+          <div>
+            <p class="eyebrow">Your Manual</p>
+            <h2 id="manualTitle">你的说明书生成好了</h2>
+            <p id="manualSubtitle"></p>
+          </div>
+          <div class="result__actions">
+            <button class="ghost" id="restartButton" type="button">重新生成</button>
+            <button class="ghost" id="saveButton" type="button">保存说明书</button>
+            <button class="ghost" id="downloadCardButton" type="button">下载分享卡</button>
+            <button class="ghost" id="copyLinkButton" type="button">复制试玩链接</button>
+            <button class="primary" id="copyButton" type="button">复制摘要</button>
+          </div>
+        </div>
+
+        <div class="manual-layout">
+          <article class="manual-cover" id="shareCard">
+            <p class="cover-label">人生使用说明书</p>
+            <h3 id="coverName">一个需要被正确阅读的人</h3>
+            <p id="coverSummary"></p>
+            <div class="cover-tags" id="coverTags"></div>
+          </article>
+
+          <div class="manual-sections" id="manualSections"></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
